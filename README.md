@@ -33,8 +33,8 @@
 Le robot embarque **deux tourelles** :
 
 - **Tourelle de guet** : balaye en continu (pan 0–180°, tilt 90–150°) à la recherche d'un drone.
-  Quand elle en voit un, la Jetson transmet sa position à la tourelle canon.
-- **Tourelle canon** : s'oriente vers cette position, puis suit le drone elle-même grâce à sa caméra
+  Quand elle en voit un, la Jetson transmet sa position à la tourelle de suivi.
+- **Tourelle de suivi** : s'oriente vers cette position, puis suit le drone elle-même grâce à sa caméra
   et à un **correcteur PID** avec filtre passe-bas.
 
 La détection utilise un modèle **YOLOv5n fine-tuné sur des drones**, optimisé en **TensorRT**, sur les
@@ -68,7 +68,7 @@ au démarrage. Points notables :
 
 - **Pipeline sans file d'attente** : chaque étage (capture, inférence, commande, flux web) ne
   garde que la donnée la plus récente, pour que la latence ne dérive pas quand la Nano sature.
-- **Inférence prioritaire** : la caméra canon passe toujours avant la caméra de guet, qui
+- **Inférence prioritaire** : la caméra de suivi passe toujours avant la caméra de guet, qui
   n'infère qu'à 2 Hz et seulement pendant la recherche.
 - **Suivi** : estimateur alpha-bêta, prédiction de 40 ms bornée à 80 px, puis PID en vitesse
   avec feed-forward, anti-windup et limites de vitesse et d'accélération par axe.
